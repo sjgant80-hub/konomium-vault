@@ -37,3 +37,14 @@ test('house: the credit line, the supplier and the name Kar are on the page', ()
   const t = flat(html);
   for (const s of ['Powered by the Konomi architecture, created by Thomas Frumkin.', 'AI Native Solutions', 'Built by Kar', 'Support is agreed per deployment']) assert.ok(t.includes(s), s);
 });
+test('house: the page claims only what its own controls do (sync, backup, delete)', () => {
+  const t = flat(html);
+  // the page has no transport (Join Sync ends "WebRTC transport would connect here in production"), no control to open a
+  // backup (the only file input takes .csv), and no control to delete a record
+  assert.match(legacy, /WebRTC transport would connect here in production/);
+  for (const claim of [/Sync links two of your devices/, /copies your vault to another device/, /Open it on another machine/, /delete a record yourself/]) assert.doesNotMatch(t, claim);
+  assert.ok(t.includes('This page cannot connect two devices yet'));
+  assert.ok(t.includes('This page has no button to open a backup yet'));
+  assert.match(html, /<div class="srow gold" title="sync\.mjs">[\s\S]*?<span class="tag gd">in build/);
+  assert.ok(t.includes('contacts an AI provider only if you give it your own key'));
+});

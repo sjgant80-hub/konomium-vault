@@ -65,16 +65,17 @@ const ROLE = {
   'ingest.mjs': ['The importer', 'reads bank statement files, and never drops a row without saying so'],
   'mtd.mjs': ['The VAT return', 'works out a draft UK VAT return from your records'],
   'node.mjs': ['The whole', 'joins the vault, the importer, sync and the VAT return into one'],
-  'sync.mjs': ['Sync', 'copies your vault to another device of yours, with no server'],
+  'sync.mjs': ['Sync', 'locks what two of your devices would send each other; this page cannot connect them yet'],
 };
 const testsOf = (f) => (tests.find(([t]) => t === f) || [, 0])[1];
-const rowsHtml = gated.map(([file, t], i) => { const [nm, line] = ROLE[file] || [file, '']; return `<div class="srow" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${testsOf(t)} tests · broken on purpose on every change</span></div></div>`; }).join('');
+const IN_BUILD = new Set(['sync.mjs']);   // its locking is built and tested; the page cannot connect two devices yet
+const rowsHtml = gated.map(([file, t], i) => { const [nm, line] = ROLE[file] || [file, '']; const b = IN_BUILD.has(file); return `<div class="srow${b ? ' gold' : ''}" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${testsOf(t)} tests · broken on purpose on every change</span>${b ? '<span class="tag gd">in build · cannot connect yet</span>' : ''}</div></div>`; }).join('');
 if (gated.length !== Object.keys(ROLE).length) throw new Error('ci.yml gates a file this page does not describe');
 
 const ROLES = [
   ['Owner or director', 'Your books stay on your own device, locked with a key only you hold.'],
   ['Finance', 'Import a bank statement and get a draft UK VAT return to check, without sending your figures anywhere.'],
-  ['Data protection', 'Every value is locked at rest, and you can delete a record yourself, on your own device. It does not make you exempt from the law.'],
+  ['Data protection', 'Every value is locked at rest, on your own device. It does not make you exempt from the law.'],
   ['IT', 'One page and a few small files, with nothing to install and no server to run.'],
 ];
 const rolesHtml = ROLES.map(([r, l]) => `<div class="act reveal"><b>${esc(r)}</b><p>${esc(l)}</p></div>`).join('');
@@ -107,7 +108,7 @@ const page = `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
-<meta name="description" content="Konomium Vault keeps your business records on your own device, locked with a key only you hold. Import a bank statement, see your transactions, and get a draft UK VAT return. No cloud, no server.">
+<meta name="description" content="Konomium Vault keeps your business records on your own device, locked with a key only you hold. Import a bank statement, see your transactions, and get a draft UK VAT return. Your records go to no cloud and no server.">
 <style>
 ${read('vendor/house/house.css').trim()}
 /* the old page's own styles, for its own content only (scope() from the house standard) */
@@ -124,7 +125,8 @@ ${kitBlock}
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Your books, on your device, under your key</p>
     <h1>Your records stay with you. <em>Locked, on your own device.</em></h1>
-    <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key only you hold. Import a bank statement, see your transactions, and work out a draft UK VAT return. No cloud. No server.</p>
+    <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key only you hold. Import a bank statement, see your transactions, and work out a draft UK VAT return. Your records go to no cloud and no server.</p>
+    <p class="sub reveal">The optional AI helper in the corner contacts an AI provider only if you give it your own key.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">${testsAll} tests · ${gated.length} files broken on purpose on every change · point at the crystal</p>
 </header>
@@ -166,8 +168,8 @@ ${appGlass}</div></div>
       <li><b>1. Your key.</b> Your passphrase is stretched ${fmt(KDF_ITERATIONS)} times into a key. That makes guessing it slow. The key never leaves your browser.</li>
       <li><b>2. Locked records.</b> Each record is locked with the key (AES-GCM, 256-bit) before it is stored. A changed record is caught when it is opened.</li>
       <li><b>3. Kept on your device.</b> The locked records are kept in your browser's own storage. If your browser cannot store them, the page warns you.</li>
-      <li><b>4. Your copy.</b> Export Backup gives you a locked file. Open it on another machine with the same passphrase.</li>
-      <li><b>5. Your other device.</b> Sync links two of your devices directly, with no server, and locks everything sent between them.</li>
+      <li><b>4. Your copy.</b> Export Backup gives you a locked copy of your vault as a file. This page has no button to open a backup yet. The code to read one is built and tested, but it is not on the page.</li>
+      <li><b>5. Your other device: in build.</b> The locking for sending records between two of your devices is built and tested. This page cannot connect two devices yet, so nothing is copied.</li>
     </ol>
   </div>
 </section>
@@ -195,13 +197,14 @@ ${appGlass}</div></div>
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
       <p>It does not make you exempt from data protection law or any other law. You are still in charge of your data. It makes your duties cheaper to meet.</p>
       <p>The VAT return is a draft. It does not give tax advice, and it cannot know the real VAT treatment of a bank line. Check it before you use it.</p>
-      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p>
+      <p>Sync between two devices is in build: the page cannot connect them yet. The page has no button to open a backup, and none to delete a single record.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
       <p>If you forget your passphrase, your records cannot be opened. Nobody can reset it.</p>
       <p>Record names are not locked, only their contents. Keep the names plain, such as a date and a number.</p>
       <p>In a private window the browser may not keep anything. The page warns you; export a backup before you close it.</p></div></details>
     <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
-      <p>Your records stay on your device. Nothing is sent anywhere unless you export it or sync it yourself.</p>
+      <p>Your records stay on your device. Nothing is sent anywhere unless you export a backup yourself.</p>
       <p>The optional AI helper in the corner only contacts a provider if you give it your own key for that provider.</p>
       <p>The code is open under the MIT licence. It is supplied by ${SUPPLIER}. Support is agreed per deployment, in each deployment's agreement.</p>
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
@@ -217,7 +220,7 @@ ${appGlass}</div></div>
 <footer>
   <div class="wrap frow">
     <div><div class="brand">Konomium Vault</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by ${SUPPLIER}<br>${CREDIT}</div></div>
-    <div class="taglist"><span>›</span> Your data, your device, your key.<br><span>›</span> No cloud. No server.</div>
+    <div class="taglist"><span>›</span> Your data, your device, your key.<br><span>›</span> Your records: no cloud, no server.</div>
   </div>
 </footer>
 </main>

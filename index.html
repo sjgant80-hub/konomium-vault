@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Konomium · Sovereign Vault</title>
-<meta name="description" content="Konomium Vault keeps your business records on your own device, locked with a key only you hold. Import a bank statement, see your transactions, and get a draft UK VAT return. No cloud, no server.">
+<meta name="description" content="Konomium Vault keeps your business records on your own device, locked with a key only you hold. Import a bank statement, see your transactions, and get a draft UK VAT return. Your records go to no cloud and no server.">
 <style>
 /* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
    HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
@@ -105,6 +105,8 @@ a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);
 .tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
 .tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
 .tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+/* in a stack row the words are soft; a verdict tag keeps its own colour there, so a failure reads red */
+.srow .nm .tag.off{color:var(--muted)}.srow .nm .tag.cy{color:var(--cyan)}.srow .nm .tag.gd{color:var(--gold)}.srow .nm .tag.rd{color:var(--red)}
 @keyframes breathe{50%{opacity:.55}}
 
 /* THE GLASS: it runs here, on the visitor's own device */
@@ -1209,16 +1211,17 @@ ul.walk li{margin:.4em 0}
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Your books, on your device, under your key</p>
     <h1>Your records stay with you. <em>Locked, on your own device.</em></h1>
-    <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key only you hold. Import a bank statement, see your transactions, and work out a draft UK VAT return. No cloud. No server.</p>
+    <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key only you hold. Import a bank statement, see your transactions, and work out a draft UK VAT return. Your records go to no cloud and no server.</p>
+    <p class="sub reveal">The optional AI helper in the corner contacts an AI provider only if you give it your own key.</p>
   </div>
-  <p class="facet" id="facet" aria-live="polite">117 tests · 6 files broken on purpose on every change · point at the crystal</p>
+  <p class="facet" id="facet" aria-live="polite">118 tests · 6 files broken on purpose on every change · point at the crystal</p>
 </header>
 
 <section class="pad" id="receipts">
   <div class="wrap">
     <p class="kline reveal">Measured, not claimed</p>
     <h2 class="claim reveal">Read from its own code and records. <b>Each number has its source one click away.</b></h2>
-    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">117</span><span class="was" style="font-size:.42em"> tests</span></div><div class="lab">in 7 test files. They run on GitHub's machines on every change, and the change is refused if one fails.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">6</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">are broken on purpose on every change, to check the tests catch it. 14 breaks may be left, each with a written reason.</div><a class="src" href="witness.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">0</span></div><div class="lab">gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">118</span><span class="was" style="font-size:.42em"> tests</span></div><div class="lab">in 7 test files. They run on GitHub's machines on every change, and the change is refused if one fails.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">6</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">are broken on purpose on every change, to check the tests catch it. 14 breaks may be left, each with a written reason.</div><a class="src" href="witness.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">0</span></div><div class="lab">gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
   </div>
 </section>
 
@@ -1321,8 +1324,8 @@ ul.walk li{margin:.4em 0}
       <li><b>1. Your key.</b> Your passphrase is stretched 600,000 times into a key. That makes guessing it slow. The key never leaves your browser.</li>
       <li><b>2. Locked records.</b> Each record is locked with the key (AES-GCM, 256-bit) before it is stored. A changed record is caught when it is opened.</li>
       <li><b>3. Kept on your device.</b> The locked records are kept in your browser's own storage. If your browser cannot store them, the page warns you.</li>
-      <li><b>4. Your copy.</b> Export Backup gives you a locked file. Open it on another machine with the same passphrase.</li>
-      <li><b>5. Your other device.</b> Sync links two of your devices directly, with no server, and locks everything sent between them.</li>
+      <li><b>4. Your copy.</b> Export Backup gives you a locked copy of your vault as a file. This page has no button to open a backup yet. The code to read one is built and tested, but it is not on the page.</li>
+      <li><b>5. Your other device: in build.</b> The locking for sending records between two of your devices is built and tested. This page cannot connect two devices yet, so nothing is copied.</li>
     </ol>
   </div>
 </section>
@@ -1331,7 +1334,7 @@ ul.walk li{margin:.4em 0}
   <div class="wrap">
     <p class="kline reveal">How it is built</p>
     <h2 class="claim reveal">Six small files, one job each. <b>Each one broken on purpose to test its tests.</b></h2>
-    <div class="stack reveal"><div class="srow" title="vault.mjs"><div class="d">01</div><div class="nm"><b>The vault</b><span>locks every record with your key before it is stored</span><span class="tag cy">17 tests · broken on purpose on every change</span></div></div><div class="srow" title="idb-adapter.mjs"><div class="d">02</div><div class="nm"><b>The store</b><span>keeps the locked records in your browser, so they survive a restart</span><span class="tag cy">10 tests · broken on purpose on every change</span></div></div><div class="srow" title="ingest.mjs"><div class="d">03</div><div class="nm"><b>The importer</b><span>reads bank statement files, and never drops a row without saying so</span><span class="tag cy">40 tests · broken on purpose on every change</span></div></div><div class="srow" title="mtd.mjs"><div class="d">04</div><div class="nm"><b>The VAT return</b><span>works out a draft UK VAT return from your records</span><span class="tag cy">24 tests · broken on purpose on every change</span></div></div><div class="srow" title="node.mjs"><div class="d">05</div><div class="nm"><b>The whole</b><span>joins the vault, the importer, sync and the VAT return into one</span><span class="tag cy">11 tests · broken on purpose on every change</span></div></div><div class="srow" title="sync.mjs"><div class="d">06</div><div class="nm"><b>Sync</b><span>copies your vault to another device of yours, with no server</span><span class="tag cy">10 tests · broken on purpose on every change</span></div></div></div>
+    <div class="stack reveal"><div class="srow" title="vault.mjs"><div class="d">01</div><div class="nm"><b>The vault</b><span>locks every record with your key before it is stored</span><span class="tag cy">17 tests · broken on purpose on every change</span></div></div><div class="srow" title="idb-adapter.mjs"><div class="d">02</div><div class="nm"><b>The store</b><span>keeps the locked records in your browser, so they survive a restart</span><span class="tag cy">10 tests · broken on purpose on every change</span></div></div><div class="srow" title="ingest.mjs"><div class="d">03</div><div class="nm"><b>The importer</b><span>reads bank statement files, and never drops a row without saying so</span><span class="tag cy">40 tests · broken on purpose on every change</span></div></div><div class="srow" title="mtd.mjs"><div class="d">04</div><div class="nm"><b>The VAT return</b><span>works out a draft UK VAT return from your records</span><span class="tag cy">24 tests · broken on purpose on every change</span></div></div><div class="srow" title="node.mjs"><div class="d">05</div><div class="nm"><b>The whole</b><span>joins the vault, the importer, sync and the VAT return into one</span><span class="tag cy">11 tests · broken on purpose on every change</span></div></div><div class="srow gold" title="sync.mjs"><div class="d">06</div><div class="nm"><b>Sync</b><span>locks what two of your devices would send each other; this page cannot connect them yet</span><span class="tag cy">10 tests · broken on purpose on every change</span><span class="tag gd">in build · cannot connect yet</span></div></div></div>
   </div>
 </section>
 
@@ -1339,7 +1342,7 @@ ul.walk li{margin:.4em 0}
   <div class="wrap">
     <p class="kline reveal">Who it is for</p>
     <h2 class="claim reveal">A small business that keeps its own books. <b>Something for each role.</b></h2>
-    <div class="acts"><div class="act reveal"><b>Owner or director</b><p>Your books stay on your own device, locked with a key only you hold.</p></div><div class="act reveal"><b>Finance</b><p>Import a bank statement and get a draft UK VAT return to check, without sending your figures anywhere.</p></div><div class="act reveal"><b>Data protection</b><p>Every value is locked at rest, and you can delete a record yourself, on your own device. It does not make you exempt from the law.</p></div><div class="act reveal"><b>IT</b><p>One page and a few small files, with nothing to install and no server to run.</p></div></div>
+    <div class="acts"><div class="act reveal"><b>Owner or director</b><p>Your books stay on your own device, locked with a key only you hold.</p></div><div class="act reveal"><b>Finance</b><p>Import a bank statement and get a draft UK VAT return to check, without sending your figures anywhere.</p></div><div class="act reveal"><b>Data protection</b><p>Every value is locked at rest, on your own device. It does not make you exempt from the law.</p></div><div class="act reveal"><b>IT</b><p>One page and a few small files, with nothing to install and no server to run.</p></div></div>
   </div>
 </section>
 
@@ -1350,13 +1353,14 @@ ul.walk li{margin:.4em 0}
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
       <p>It does not make you exempt from data protection law or any other law. You are still in charge of your data. It makes your duties cheaper to meet.</p>
       <p>The VAT return is a draft. It does not give tax advice, and it cannot know the real VAT treatment of a bank line. Check it before you use it.</p>
-      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p>
+      <p>Sync between two devices is in build: the page cannot connect them yet. The page has no button to open a backup, and none to delete a single record.</p></div></details>
     <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
       <p>If you forget your passphrase, your records cannot be opened. Nobody can reset it.</p>
       <p>Record names are not locked, only their contents. Keep the names plain, such as a date and a number.</p>
       <p>In a private window the browser may not keep anything. The page warns you; export a backup before you close it.</p></div></details>
     <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
-      <p>Your records stay on your device. Nothing is sent anywhere unless you export it or sync it yourself.</p>
+      <p>Your records stay on your device. Nothing is sent anywhere unless you export a backup yourself.</p>
       <p>The optional AI helper in the corner only contacts a provider if you give it your own key for that provider.</p>
       <p>The code is open under the MIT licence. It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p>
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
@@ -1375,7 +1379,7 @@ ul.walk li{margin:.4em 0}
 <footer>
   <div class="wrap frow">
     <div><div class="brand">Konomium Vault</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
-    <div class="taglist"><span>›</span> Your data, your device, your key.<br><span>›</span> No cloud. No server.</div>
+    <div class="taglist"><span>›</span> Your data, your device, your key.<br><span>›</span> Your records: no cloud, no server.</div>
   </div>
 </footer>
 </main>
