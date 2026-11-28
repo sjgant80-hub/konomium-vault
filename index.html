@@ -2,45 +2,214 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Konomium · Sovereign Vault</title>
+<meta name="description" content="Konomium Vault keeps your business records on your own device, locked with a key only you hold. Import a bank statement, see your transactions, and get a draft UK VAT return. No cloud, no server.">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0a0a0f;--surface:#14141f;--border:#2a2a3a;--text:#e0e0e8;--dim:#888;--accent:#6c8cff;--green:#4caf50;--red:#e74c3c;--gold:#f0c040;font-family:system-ui,-apple-system,sans-serif}
-body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1rem}
-h1{font-size:1.5rem;margin-bottom:.5rem;letter-spacing:.05em}
-h2{font-size:1rem;color:var(--dim);margin-bottom:1rem;font-weight:400}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;width:100%;max-width:40rem;margin-bottom:1rem}
-.card h3{font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.75rem}
-label{display:block;font-size:.8rem;color:var(--dim);margin-bottom:.3rem}
-input,select,textarea{width:100%;padding:.5rem;background:var(--bg);border:1px solid var(--border);border-radius:.3rem;color:var(--text);font-size:.9rem;margin-bottom:.5rem}
-input:focus,textarea:focus{outline:none;border-color:var(--accent)}
-button{padding:.5rem 1rem;background:var(--accent);color:#fff;border:none;border-radius:.3rem;cursor:pointer;font-size:.85rem;margin-right:.5rem;margin-bottom:.5rem}
-button:hover{opacity:.85}
-button.secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
-button.danger{background:var(--red)}
-.drop-zone{border:2px dashed var(--border);border-radius:.5rem;padding:2rem;text-align:center;color:var(--dim);cursor:pointer;transition:border-color .2s}
-.drop-zone.over{border-color:var(--accent);color:var(--text)}
-.status{padding:.5rem;border-radius:.3rem;font-size:.8rem;margin-top:.5rem}
-.status.ok{background:#1a2e1a;color:var(--green)}
-.status.err{background:#2e1a1a;color:var(--red)}
-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.5rem}
-th,td{padding:.4rem .5rem;border-bottom:1px solid var(--border);text-align:left}
-th{color:var(--dim);font-weight:600;text-transform:uppercase;font-size:.7rem;letter-spacing:.05em}
-td.amount{text-align:right;font-variant-numeric:tabular-nums}
-.positive{color:var(--green)}.negative{color:var(--red)}
-.vat-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin-top:.5rem}
-.vat-box{background:var(--bg);border:1px solid var(--border);border-radius:.3rem;padding:.5rem;text-align:center}
-.vat-box .label{font-size:.7rem;color:var(--dim);text-transform:uppercase}
-.vat-box .value{font-size:1.1rem;font-weight:600;margin-top:.25rem}
-.hidden{display:none}
+/* house.css — the AI Native house standard: one token sheet, one kit. Every page is built from these and nothing else.
+   HERO · RECEIPTS · THE STACK · THE GLASS · HONEST EXPANDER. The law of the page: the loudest true number leads, every
+   caveat waits behind a click, and no section is prose. Fonts are the house's three faces, served from the page. */
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-italic.woff2') format('woff2');font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('vendor/fonts/fraunces/files/fraunces-latin-full-normal.woff2') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Hanken Grotesk';src:url('vendor/fonts/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('vendor/fonts/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:dark;--bg:#02070c;--bg2:#060e18;--panel:#081320;--ink:#e9f2f6;--soft:#aebecb;--muted:#6f8698;--cyan:#49e8c8;--cyan-dim:#1f6a60;--gold:#ffcf6a;--red:#ff6b6b;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);--display:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--gut:max(20px,env(safe-area-inset-left,0px));--gutr:max(20px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{line-height:1.5;font-size:16px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gutr)}
+.mono{font-family:var(--mono)}
+em{font-style:italic;font-family:var(--display);font-weight:600}
+code{font:500 .88em var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.pass{color:var(--cyan)}.fail{color:var(--red)}.pend{color:var(--gold)}.dim{color:var(--muted)}
+
+/* HERO: the crystal behind the headline */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(120% 90% at 70% 18%,#0a1826 0%,var(--bg) 58%)}
+#crystal{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.78) 0%,rgba(2,7,12,.34) 46%,rgba(2,7,12,0) 70%),radial-gradient(130% 110% at 50% 42%,transparent 50%,rgba(2,6,12,.7) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-block:12vh;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,9vw,104px);line-height:.98;letter-spacing:-.02em;margin:18px 0 0;text-wrap:balance;max-width:14ch}
+h1 em{color:var(--cyan)}
+.sub{font-size:clamp(16px,2.3vw,21px);color:var(--soft);max-width:46ch;margin:26px 0 0;line-height:1.55}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:13.5px;letter-spacing:.02em;padding:13px 20px;min-height:46px;border-radius:999px;text-decoration:none;transition:.18s ease;white-space:nowrap;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink)}
+.btn.primary{background:var(--cyan);color:#021310;font-weight:700}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px var(--cyan)}
+.btn.ghost{border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.facet{position:absolute;z-index:3;left:var(--gut);bottom:22px;font:500 12px/1.5 var(--mono);color:var(--soft);max-width:min(560px,calc(100vw - 40px));min-height:18px;pointer-events:none}
+.facet b{color:var(--ink);font-weight:500}
+
+/* SECTIONS */
+section{position:relative;z-index:2}
+.pad{padding-block:clamp(72px,11vh,140px)}
+.alt{background:linear-gradient(180deg,var(--bg),#040b14);border-top:1px solid var(--line2)}
+.deep{background:var(--bg2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.kline{font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px}
+.claim{font-family:var(--display);font-weight:400;font-size:clamp(30px,5.2vw,58px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance;max-width:20ch;margin:0}
+.claim b{font-weight:600}
+.claim em{color:var(--cyan)}
+.lede{color:var(--soft);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:52ch;margin:26px 0 0}
+.lede b{color:var(--ink);font-weight:600}
+
+/* RECEIPTS: the number is the hero */
+/* a receipt's number is sized by its own column (cqi), so a long before→after never pushes a receipt off the page:
+   by default a number of up to 11 characters fits; a row of short numbers (7 or fewer) may be marked .loud */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:64px;border-top:1px solid var(--line);padding-top:48px}
+.stats.loud{--fit:21cqi}
+.stat{min-width:0;container-type:inline-size}
+.stat .n{font-family:var(--mono);font-weight:700;font-size:clamp(30px,4.2vw,56px);font-size:clamp(30px,var(--fit,14.2cqi),76px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.stat .n .was{color:var(--muted)}.stat .n .arrow{color:var(--cyan-dim);padding:0 .12em}.stat .n .now{color:var(--cyan)}.stat .n .bad{color:var(--red)}.stat .n .wait{color:var(--gold)}
+.stat .lab{color:var(--soft);font-size:14px;margin-top:16px;line-height:1.5;max-width:28ch}
+.stat .lab b{color:var(--ink);font-weight:600}
+.src{display:inline-block;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--muted);text-decoration:none;margin-top:10px;border-bottom:1px dotted var(--muted);padding-bottom:2px}
+.src:hover{color:var(--cyan);border-color:var(--cyan)}
+.wins{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.win{border:1px solid var(--line2);border-radius:16px;padding:26px 22px;background:var(--panel)}
+.win .wn{font-family:var(--mono);font-weight:700;font-size:clamp(26px,3.6vw,42px);color:var(--cyan);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.win .wn .of{color:var(--muted)}
+.win .wl{color:var(--soft);font-size:13px;margin-top:12px;line-height:1.5}
+
+/* CARDS */
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.acts.two{grid-template-columns:repeat(2,1fr)}
+.act{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel),#050c15);border:1px solid var(--line2);border-radius:18px;padding:28px 24px 24px;text-decoration:none;transition:.2s ease;overflow:hidden}
+a.act:hover,.act.lift:hover{border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 24px 60px -34px #000}
+.act::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(73,232,200,.10),transparent 60%)}
+.act:hover::before{opacity:1}
+.act .num{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.act h3{font-family:var(--display);font-weight:500;font-size:26px;letter-spacing:-.01em;margin:14px 0 0}
+.act p{color:var(--soft);font-size:14.5px;line-height:1.55;margin:10px 0 0;flex:1}
+.act .go{font-family:var(--mono);font-size:12.5px;color:var(--cyan);margin-top:18px;display:inline-flex;gap:7px;align-items:center}
+
+/* THE STACK: one line per layer */
+.stack{margin-top:44px;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#040b13}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;border-top:1px solid var(--line2);padding:16px 22px;transition:.16s}
+.srow:first-child{border-top:none}
+.srow:hover{background:#08141f}
+.srow .d{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.12em}
+.srow .nm{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.srow .nm b{font-family:var(--display);font-weight:500;font-size:19px}
+.srow .nm span{color:var(--soft);font-size:14px;min-width:0;overflow-wrap:anywhere}
+.srow.red .d{color:var(--red)}.srow.gold .d{color:var(--gold)}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.off{color:var(--muted);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.spark{display:block;width:100%;max-width:520px;height:64px;margin:12px 0 0}
+.tag.cy{color:var(--cyan);border:1px solid rgba(73,232,200,.32)}
+.tag.gd{color:var(--gold);border:1px solid rgba(255,207,106,.34);animation:breathe 2.4s ease-in-out infinite}
+.tag.rd{color:var(--red);border:1px solid rgba(255,107,107,.4)}
+@keyframes breathe{50%{opacity:.55}}
+
+/* THE GLASS: it runs here, on the visitor's own device */
+.glass{margin-top:44px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(180deg,#07121d,#040b13);padding:26px 24px;box-shadow:0 30px 80px -50px #000,inset 0 1px 0 rgba(255,255,255,.04)}
+.glass h3{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 6px}
+.glass .hint{color:var(--soft);font-size:14px;margin:0 0 16px;max-width:60ch}
+.glass .out{font:500 13px/1.6 var(--mono);color:var(--soft);margin:14px 0 0;min-height:22px}
+.glass textarea,.glass input,.glass select{font:500 13px/1.5 var(--mono);color:var(--ink);background:rgba(2,7,12,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:42px}
+.glass textarea{width:100%;min-height:128px}
+.glass label{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;flex-direction:column;gap:5px}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{border:1px solid var(--line2);border-radius:14px;padding:14px 16px;background:rgba(2,7,12,.5);min-width:0}
+.box h4{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+pre{font:500 12.5px/1.55 var(--mono);color:var(--ink);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wall svg{width:100%;height:auto;display:block}
+.wall rect{cursor:pointer;transition:opacity .15s}
+.wall rect:hover{opacity:.7}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font:500 11.5px/1.4 var(--mono);color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+/* PROOF + THE HONEST EXPANDER */
+.proof{text-align:center}
+.proof .hl{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(38px,8vw,88px);line-height:1;letter-spacing:-.02em;margin:0}
+.proof .hl .a{color:var(--muted)}.proof .hl .b{color:var(--cyan)}
+.proof .sub2{color:var(--soft);margin:24px auto 0;max-width:42ch;font-size:16px}
+.links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.plink{font-family:var(--mono);font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:11px 18px;border-radius:999px;transition:.18s;min-height:44px;display:inline-flex;align-items:center}
+.plink:hover{border-color:var(--cyan);color:var(--cyan)}
+details.honest{max-width:680px;margin:22px auto 0;border:1px solid var(--line2);border-radius:14px;background:#040b13;text-align:left}
+details.honest:first-of-type{margin-top:52px}
+details.honest summary{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);padding:16px 20px;cursor:pointer;list-style:none;min-height:48px}
+details.honest summary::-webkit-details-marker{display:none}
+details.honest summary::before{content:"+ ";color:var(--cyan)}
+details.honest[open] summary::before{content:"– "}
+details.honest .in{padding:0 20px 20px;color:var(--soft);font-size:14px;line-height:1.6}
+details.honest .in p{margin:0 0 10px}
+details.honest .in b{color:var(--ink)}
+details.honest .in a{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line2);padding-block:46px;position:relative;z-index:2}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-size:22px}
+.taglist{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.9;letter-spacing:.02em}
+.taglist span{color:var(--cyan)}
+.fnote{font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:14px;letter-spacing:.02em;line-height:1.8}
+.fnote a{color:var(--soft)}
+
+/* MOTION */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.acts{grid-template-columns:repeat(2,1fr)}.wins{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.stats{grid-template-columns:1fr;gap:40px}.two{grid-template-columns:1fr}.hero-shade{background:linear-gradient(180deg,rgba(2,7,12,.2) 0%,rgba(2,7,12,.82) 62%)}.hero{align-items:flex-end}.hero .wrap{padding-block:9vh}}
+@media(max-width:680px){.acts,.acts.two{grid-template-columns:1fr}.srow{grid-template-columns:48px minmax(0,1fr);padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}.tag.gd{animation:none}.btn,.act{transition:none}}
+/* the old page's own styles, for its own content only (scope() from the house standard) */
+.legacy{--bg:#0a0a0f;--surface:#14141f;--border:#2a2a3a;--text:#e0e0e8;--dim:#888;--accent:#6c8cff;--green:#4caf50;--red:#e74c3c;--gold:#f0c040;font-family:system-ui,-apple-system,sans-serif}
+.legacy h2{font-size:1rem;color:var(--dim);margin-bottom:1rem;font-weight:400}
+.legacy .card{background:var(--surface);border:1px solid var(--border);border-radius:.5rem;padding:1.25rem;width:100%;max-width:40rem;margin-bottom:1rem}
+.legacy .card h3{font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.75rem}
+.legacy label{display:block;font-size:.8rem;color:var(--dim);margin-bottom:.3rem}
+.legacy input,.legacy select,.legacy textarea{width:100%;padding:.5rem;background:var(--bg);border:1px solid var(--border);border-radius:.3rem;color:var(--text);font-size:.9rem;margin-bottom:.5rem}
+.legacy input:focus,.legacy textarea:focus{outline:none;border-color:var(--accent)}
+.legacy button{padding:.5rem 1rem;background:var(--accent);color:#fff;border:none;border-radius:.3rem;cursor:pointer;font-size:.85rem;margin-right:.5rem;margin-bottom:.5rem}
+.legacy button:hover{opacity:.85}
+.legacy button.secondary{background:transparent;border:1px solid var(--border);color:var(--text)}
+.legacy button.danger{background:var(--red)}
+.legacy .drop-zone{border:2px dashed var(--border);border-radius:.5rem;padding:2rem;text-align:center;color:var(--dim);cursor:pointer;transition:border-color .2s}
+.legacy .drop-zone.over{border-color:var(--accent);color:var(--text)}
+.legacy .status{padding:.5rem;border-radius:.3rem;font-size:.8rem;margin-top:.5rem}
+.legacy .status.ok{background:#1a2e1a;color:var(--green)}
+.legacy .status.err{background:#2e1a1a;color:var(--red)}
+.legacy table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.5rem}
+.legacy th,.legacy td{padding:.4rem .5rem;border-bottom:1px solid var(--border);text-align:left}
+.legacy th{color:var(--dim);font-weight:600;text-transform:uppercase;font-size:.7rem;letter-spacing:.05em}
+.legacy td.amount{text-align:right;font-variant-numeric:tabular-nums}
+.legacy .positive{color:var(--green)}
+.legacy .negative{color:var(--red)}
+.legacy .vat-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.5rem;margin-top:.5rem}
+.legacy .vat-box{background:var(--bg);border:1px solid var(--border);border-radius:.3rem;padding:.5rem;text-align:center}
+.legacy .vat-box .label{font-size:.7rem;color:var(--dim);text-transform:uppercase}
+.legacy .vat-box .value{font-size:1.1rem;font-weight:600;margin-top:.25rem}
+.legacy .hidden{display:none}
 #app{width:100%;max-width:40rem}
-.summary-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.85rem}
-.summary-row .k{color:var(--dim)}
-.badge{display:inline-block;padding:.15rem .5rem;border-radius:1rem;font-size:.7rem;font-weight:600;text-transform:uppercase}
-.badge.open{background:#1a2e1a;color:var(--green)}.badge.closed{background:#2e1a1a;color:var(--red)}
-.qr-box{font-family:monospace;font-size:.75rem;word-break:break-all;background:var(--bg);padding:.5rem;border-radius:.3rem;border:1px solid var(--border);margin:.5rem 0}
-footer{margin-top:2rem;font-size:.7rem;color:var(--dim);text-align:center;padding:1rem}
+.legacy .summary-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.85rem}
+.legacy .summary-row .k{color:var(--dim)}
+.legacy .badge{display:inline-block;padding:.15rem .5rem;border-radius:1rem;font-size:.7rem;font-weight:600;text-transform:uppercase}
+.legacy .badge.open{background:#1a2e1a;color:var(--green)}
+.legacy .badge.closed{background:#2e1a1a;color:var(--red)}
+.legacy .qr-box{font-family:monospace;font-size:.75rem;word-break:break-all;background:var(--bg);padding:.5rem;border-radius:.3rem;border:1px solid var(--border);margin:.5rem 0}
+@media(max-width:760px){.hero .hero-in{padding-bottom:108px}}
+.steps-now{margin:0;padding-left:1.2em;color:var(--soft)}.steps-now li{margin:.35em 0}
+.glass .legacy #app{max-width:none}.glass .legacy .card{max-width:none}
+.glass .legacy .was-h1{font-size:1.3rem;margin:0 0 4px}.glass .legacy .was-h2{color:var(--soft);margin:0 0 14px}
+.legacy [style*="display:flex"]{flex-wrap:wrap}.legacy [style*="display:flex"]>*{min-width:0}
+.legacy table{table-layout:fixed;width:100%}.legacy td,.legacy th{overflow-wrap:anywhere}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flow li{border:1px solid rgba(174,190,203,.14);border-radius:12px;padding:12px 14px;background:rgba(8,19,32,.6)}
+.flow b{color:var(--ink)}
+details.fold{border:1px solid rgba(174,190,203,.14);border-radius:12px;margin:10px 0;background:rgba(8,19,32,.6)}
+details.fold>summary{padding:14px 16px;cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details.fold>.legacy{padding:0 16px 16px}
+.acts .act b{display:block;color:var(--ink);margin-bottom:.3em}
+.acts .act p{margin:0;color:var(--soft)}
+ul.walk li{margin:.4em 0}
 </style>
 <!-- FALL_KIT_BEGIN v1 · DO NOT EDIT THIS BLOCK MANUALLY -->
 <script>
@@ -1033,10 +1202,44 @@ footer{margin-top:2rem;font-size:.7rem;color:var(--dim);text-align:center;paddin
 <!-- FALL_KIT_END v1 -->
 </head>
 <body>
+<main id="top">
+<header class="hero">
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's parts: cyan when its tests run, red for what is not saved yet."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow reveal">Your books, on your device, under your key</p>
+    <h1>Your records stay with you. <em>Locked, on your own device.</em></h1>
+    <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key only you hold. Import a bank statement, see your transactions, and work out a draft UK VAT return. No cloud. No server.</p>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">117 tests · 6 files broken on purpose on every change · point at the crystal</p>
+</header>
 
-<h1>Konomium</h1>
-<h2>Sovereign Vault · offline-first · encrypted · yours</h2>
+<section class="pad" id="receipts">
+  <div class="wrap">
+    <p class="kline reveal">Measured, not claimed</p>
+    <h2 class="claim reveal">Read from its own code and records. <b>Each number has its source one click away.</b></h2>
+    <div class="stats"><div class="stat reveal"><div class="n"><span class="now">117</span><span class="was" style="font-size:.42em"> tests</span></div><div class="lab">in 7 test files. They run on GitHub's machines on every change, and the change is refused if one fails.</div><a class="src" href="package.json">receipt: the test command ↗</a></div><div class="stat reveal"><div class="n"><span class="now">6</span><span class="was" style="font-size:.42em"> files</span></div><div class="lab">are broken on purpose on every change, to check the tests catch it. 14 breaks may be left, each with a written reason.</div><a class="src" href="witness.baseline.json">receipt: the written reasons ↗</a></div><div class="stat reveal"><div class="n"><span class="bad">0</span></div><div class="lab">gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.</div><a class="src" href=".github/workflows/ci.yml">receipt: where the gate runs ↗</a></div></div>
+  </div>
+</section>
 
+<section class="pad alt" id="start">
+  <div class="wrap">
+    <p class="kline reveal">Start here</p>
+    <h2 class="claim reveal">Four steps. <b>No sign-up.</b></h2>
+    <ol class="steps-now reveal">
+      <li>Type a passphrase of your own in the box below, at least 8 characters, and press <b>Open Vault</b>. It becomes your key. Keep it safe: nobody can recover it.</li>
+      <li>Drop in a bank statement saved as a CSV file.</li>
+      <li>Check your transactions, then pick dates and press <b>Compute</b> for a draft VAT return.</li>
+      <li>Press <b>Export Backup</b> before you leave, so you have a locked copy.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad proof" id="glass-wrap">
+  <div class="wrap">
+    <p class="kline reveal">Try it: it runs here, in your browser</p>
+    <div class="glass"><div class="legacy"><p class="was-h1"><b>Konomium</b></p>
+<p class="was-h2">Sovereign Vault · offline-first · encrypted · yours</p>
 <div id="app">
   <!-- UNLOCK -->
   <div id="unlock-view" class="card">
@@ -1047,6 +1250,7 @@ footer{margin-top:2rem;font-size:.7rem;color:var(--dim);text-align:center;paddin
     <div id="unlock-status"></div>
   </div>
 
+<details class="fold" id="vault-after"><summary>Your vault, once it is open: import, transactions, the VAT return and sync</summary><div class="legacy">
   <!-- DASHBOARD (hidden until unlocked) -->
   <div id="dashboard" class="hidden">
     <div id="persist-warning" class="card hidden" style="border-color:var(--gold)">
@@ -1104,15 +1308,77 @@ footer{margin-top:2rem;font-size:.7rem;color:var(--dim);text-align:center;paddin
       <div id="sync-area"></div>
     </div>
   </div>
-</div>
+</div></details>
+</div></div></div>
+  </div>
+</section>
 
-<footer>
-  Konomium · your data, your device, your key.<br>
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Your passphrase makes the key. <b>The key locks every record.</b></h2>
+    <ol class="flow reveal">
+      <li><b>1. Your key.</b> Your passphrase is stretched 600,000 times into a key. That makes guessing it slow. The key never leaves your browser.</li>
+      <li><b>2. Locked records.</b> Each record is locked with the key (AES-GCM, 256-bit) before it is stored. A changed record is caught when it is opened.</li>
+      <li><b>3. Kept on your device.</b> The locked records are kept in your browser's own storage. If your browser cannot store them, the page warns you.</li>
+      <li><b>4. Your copy.</b> Export Backup gives you a locked file. Open it on another machine with the same passphrase.</li>
+      <li><b>5. Your other device.</b> Sync links two of your devices directly, with no server, and locks everything sent between them.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad" id="built">
+  <div class="wrap">
+    <p class="kline reveal">How it is built</p>
+    <h2 class="claim reveal">Six small files, one job each. <b>Each one broken on purpose to test its tests.</b></h2>
+    <div class="stack reveal"><div class="srow" title="vault.mjs"><div class="d">01</div><div class="nm"><b>The vault</b><span>locks every record with your key before it is stored</span><span class="tag cy">17 tests · broken on purpose on every change</span></div></div><div class="srow" title="idb-adapter.mjs"><div class="d">02</div><div class="nm"><b>The store</b><span>keeps the locked records in your browser, so they survive a restart</span><span class="tag cy">10 tests · broken on purpose on every change</span></div></div><div class="srow" title="ingest.mjs"><div class="d">03</div><div class="nm"><b>The importer</b><span>reads bank statement files, and never drops a row without saying so</span><span class="tag cy">40 tests · broken on purpose on every change</span></div></div><div class="srow" title="mtd.mjs"><div class="d">04</div><div class="nm"><b>The VAT return</b><span>works out a draft UK VAT return from your records</span><span class="tag cy">24 tests · broken on purpose on every change</span></div></div><div class="srow" title="node.mjs"><div class="d">05</div><div class="nm"><b>The whole</b><span>joins the vault, the importer, sync and the VAT return into one</span><span class="tag cy">11 tests · broken on purpose on every change</span></div></div><div class="srow" title="sync.mjs"><div class="d">06</div><div class="nm"><b>Sync</b><span>copies your vault to another device of yours, with no server</span><span class="tag cy">10 tests · broken on purpose on every change</span></div></div></div>
+  </div>
+</section>
+
+<section class="pad alt" id="who">
+  <div class="wrap">
+    <p class="kline reveal">Who it is for</p>
+    <h2 class="claim reveal">A small business that keeps its own books. <b>Something for each role.</b></h2>
+    <div class="acts"><div class="act reveal"><b>Owner or director</b><p>Your books stay on your own device, locked with a key only you hold.</p></div><div class="act reveal"><b>Finance</b><p>Import a bank statement and get a draft UK VAT return to check, without sending your figures anywhere.</p></div><div class="act reveal"><b>Data protection</b><p>Every value is locked at rest, and you can delete a record yourself, on your own device. It does not make you exempt from the law.</p></div><div class="act reveal"><b>IT</b><p>One page and a few small files, with nothing to install and no server to run.</p></div></div>
+  </div>
+</section>
+
+<section class="pad" id="said">
+  <div class="wrap">
+    <p class="kline reveal">Said straight</p>
+    <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
+    <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
+      <p>It does not make you exempt from data protection law or any other law. You are still in charge of your data. It makes your duties cheaper to meet.</p>
+      <p>The VAT return is a draft. It does not give tax advice, and it cannot know the real VAT treatment of a bank line. Check it before you use it.</p>
+      <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p></div></details>
+    <details class="honest reveal"><summary>What can go wrong</summary><div class="in">
+      <p>If you forget your passphrase, your records cannot be opened. Nobody can reset it.</p>
+      <p>Record names are not locked, only their contents. Keep the names plain, such as a date and a number.</p>
+      <p>In a private window the browser may not keep anything. The page warns you; export a backup before you close it.</p></div></details>
+    <details class="honest reveal"><summary>Your data, who owns it, and support</summary><div class="in">
+      <p>Your records stay on your device. Nothing is sent anywhere unless you export it or sync it yourself.</p>
+      <p>The optional AI helper in the corner only contacts a provider if you give it your own key for that provider.</p>
+      <p>The code is open under the MIT licence. It is supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>. Support is agreed per deployment, in each deployment's agreement.</p>
+      <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
+    <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
+      <p>This page was rebuilt to the house standard. The vault itself, its scripts and its code were not changed. The old footer is below, one click away.</p>
+      <p>The page now explains what it is, how it works, and its limits, which the old page did not.</p></div></details>
+    <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
+      <p>This page was rebuilt to the house standard on 28 November 2026. Its buyer walk is still owed: a local model has not yet read it as a buyer would. It will run when the machine is free, and what it finds will be shown here.</p></div></details>
+    <details class="fold" id="fold-footer"><summary>The original footer</summary><div class="legacy"><p>Konomium · your data, your device, your key.<br>
   AES-GCM 256 · zero dependencies · no cloud · no tracking.<br>
   This tool does not make you exempt from GDPR or any law.<br>
-  It makes your obligations cheaper to meet.
-</footer>
+  It makes your obligations cheaper to meet.</p></div></details>
+  </div>
+</section>
 
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">Konomium Vault</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> Your data, your device, your key.<br><span>›</span> No cloud. No server.</div>
+  </div>
+</footer>
+</main>
 <script type="module">
 import { KonomiumNode, memoryAdapter } from './node.mjs';
 import { ingest } from './ingest.mjs';
@@ -1315,5 +1581,6 @@ window.joinSync = async function() {
 
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 </script>
+<script type="module" src="page/house.mjs"></script>
 </body>
 </html>
