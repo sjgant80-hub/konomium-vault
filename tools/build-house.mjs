@@ -54,7 +54,7 @@ const gated = [...ci.matchAll(/witness\.mjs mutate (\S+\.mjs)[\s\S]*?--test node
 const ofN = (a, b, cls) => `<span class="${cls}">${fmt(a)}</span><span class="was" style="font-size:.42em"> ${b}</span>`;
 const receipts = [
   { n: ofN(testsAll, 'tests', 'now'), lab: `in ${testFiles.length} test files. They run on GitHub's machines on every change, and the change is refused if one fails.`, src: 'package.json', what: 'the test command' },
-  { n: ofN(gated.length, 'files', 'now'), lab: `are broken on purpose on every change, to check the tests catch it. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.baseline.json', what: 'the written reasons' },
+  { n: ofN(gated.length, 'files', 'now'), lab: `are tested by planting small mistakes in them on every change, to check the tests catch each one. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.baseline.json', what: 'the written reasons' },
   { n: '<span class="wait">0</span>', lab: 'gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
@@ -69,7 +69,7 @@ const ROLE = {
 };
 const testsOf = (f) => (tests.find(([t]) => t === f) || [, 0])[1];
 const IN_BUILD = new Set(['sync.mjs']);   // its locking is built and tested; the page cannot connect two devices yet
-const rowsHtml = gated.map(([file, t], i) => { const [nm, line] = ROLE[file] || [file, '']; const b = IN_BUILD.has(file); return `<div class="srow${b ? ' gold' : ''}" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${testsOf(t)} tests · broken on purpose on every change</span>${b ? '<span class="tag gd">in build · cannot connect yet</span>' : ''}</div></div>`; }).join('');
+const rowsHtml = gated.map(([file, t], i) => { const [nm, line] = ROLE[file] || [file, '']; const b = IN_BUILD.has(file); return `<div class="srow${b ? ' gold' : ''}" title="${esc(file)}"><div class="d">${String(i + 1).padStart(2, '0')}</div><div class="nm"><b>${esc(nm)}</b><span>${esc(line)}</span><span class="tag cy">${testsOf(t)} tests</span><span class="tag">mistakes planted to test it</span>${b ? '<span class="tag gd">in build · cannot connect yet</span>' : ''}</div></div>`; }).join('');
 if (gated.length !== Object.keys(ROLE).length) throw new Error('ci.yml gates a file this page does not describe');
 
 const ROLES = [
@@ -128,7 +128,7 @@ ${kitBlock}
     <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key made from a passphrase only you know. Import a bank statement, see your transactions, and work out a draft UK VAT return. Your records go to no cloud and no server.</p>
     <p class="sub reveal">The optional AI helper in the corner can answer questions about this page. It contacts an AI provider only if you give it your own key.</p>
   </div>
-  <p class="facet" id="facet" aria-live="polite">${testsAll} tests · ${gated.length} files broken on purpose on every change · point at the crystal</p>
+  <p class="facet" id="facet" aria-live="polite">${testsAll} tests · ${gated.length} files tested by planting mistakes · move your pointer over the crystal</p>
 </header>
 
 <section class="pad" id="receipts">
@@ -177,7 +177,7 @@ ${appGlass}</div></div>
 <section class="pad" id="built">
   <div class="wrap">
     <p class="kline reveal">How it is built</p>
-    <h2 class="claim reveal">Six small files, one job each. <b>Each one broken on purpose to test its tests.</b></h2>
+    <h2 class="claim reveal">Six small files, one job each. <b>Each one tested by planting mistakes in it.</b></h2>
     <div class="stack reveal">${rowsHtml}</div>
   </div>
 </section>
