@@ -29,9 +29,9 @@ test('house: the vault app, its scripts and every id are kept, and no word of th
   const have = flat(html), lost = [...new Set(flat(legacy.slice(legacy.indexOf('<body'))).split(' ').filter((w) => w.length > 3 && !have.includes(w)))];
   assert.deepEqual(lost, []);
 });
-test('house: the gate results are shown as not saved, in red, until they are saved', () => {
+test('house: the gate results are shown as not saved, in gold (waiting), until they are saved', () => {
   let open = html.slice(html.indexOf('<body')); for (;;) { const t = open.replace(/<details\b(?:(?!<details\b)[\s\S])*?<\/details>/g, ' '); if (t === open) break; open = t; }
-  assert.match(open, /<span class="bad">0<\/span><\/div><div class="lab">gate results saved in this repository/);
+  assert.match(open, /<span class="wait">0<\/span><\/div><div class="lab">gate results saved in this repository/);
 });
 test('house: the credit line, the supplier and the name Kar are on the page', () => {
   const t = flat(html);

@@ -9,7 +9,7 @@
 // what the page never said: what it is, how to start, how it works, how it is built, who it is for, and its limits.
 // Every number on the page is read here from the code and records: the key-stretching rounds from vault.mjs, the test
 // counts from the test files package.json runs, the written exemptions from witness.baseline.json. The mutation gate runs
-// in CI on every push, but its counts are not saved in this repository, so the page says so in red instead of showing one.
+// in CI on every push, but its counts are not saved in this repository, so the page says so in gold (waiting: not done, not failed) instead of showing one.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,7 +55,7 @@ const ofN = (a, b, cls) => `<span class="${cls}">${fmt(a)}</span><span class="wa
 const receipts = [
   { n: ofN(testsAll, 'tests', 'now'), lab: `in ${testFiles.length} test files. They run on GitHub's machines on every change, and the change is refused if one fails.`, src: 'package.json', what: 'the test command' },
   { n: ofN(gated.length, 'files', 'now'), lab: `are broken on purpose on every change, to check the tests catch it. ${exempt.length} breaks may be left, each with a written reason.`, src: 'witness.baseline.json', what: 'the written reasons' },
-  { n: '<span class="bad">0</span>', lab: 'gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
+  { n: '<span class="wait">0</span>', lab: 'gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.', src: '.github/workflows/ci.yml', what: 'where the gate runs' },
 ];
 const receiptsHtml = receipts.map((r) => `<div class="stat reveal"><div class="n">${r.n}</div><div class="lab">${esc(r.lab)}</div><a class="src" href="${r.src}">receipt: ${esc(r.what)} ↗</a></div>`).join('');
 
@@ -120,7 +120,7 @@ ${kitBlock}
 <body>
 <main id="top">
 <header class="hero">
-  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's parts: cyan when its tests run, red for what is not saved yet."></canvas>
+  <canvas id="crystal" role="img" aria-label="A crystal of faces. Each lit face is one of this build's parts: cyan when its tests run, gold for what is not saved yet."></canvas>
   <div class="hero-shade"></div>
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Your books, on your device, under your key</p>

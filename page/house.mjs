@@ -7,10 +7,10 @@ import { reveal, light, bindScroll } from '../vendor/house/house.js';
 const $ = (id) => document.getElementById(id);
 const faces = [], labels = [];
 for (const r of document.querySelectorAll('#built .srow')) { faces.push(r.classList.contains('gold') ? 'build' : true); labels.push(r.querySelector('b').textContent + ' · ' + [...r.querySelectorAll('.tag')].map((t) => t.textContent).join(' · ')); }
-faces.push(false); labels.push('the gate’s results are not saved in this repository yet · kept in red');
+faces.push('wait'); labels.push('the gate’s results are not saved in this repository yet · kept in gold');
 const crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
 if (crystal) {
-  crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => (faces[i % faces.length] === 'build' ? 2 : faces[i % faces.length] ? 1 : 3)));
+  crystal.setFaces(Array.from({ length: CRYSTAL.FACES }, (_, i) => (faces[i % faces.length] === 'build' || faces[i % faces.length] === 'wait' ? 2 : faces[i % faces.length] ? 1 : 3)));
   crystal.onHover((i) => { $('facet').textContent = labels[i % labels.length]; });
   bindScroll(crystal, 0.9);
 }
