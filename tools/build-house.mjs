@@ -64,7 +64,7 @@ const ROLE = {
   'idb-adapter.mjs': ['The store', 'keeps the locked records in your browser, so they survive a restart'],
   'ingest.mjs': ['The importer', 'reads bank statement files, and never drops a row without saying so'],
   'mtd.mjs': ['The VAT return', 'works out a draft UK VAT return from your records'],
-  'node.mjs': ['The whole', 'joins the vault, the importer, sync and the VAT return into one'],
+  'node.mjs': ['The connector', 'joins the vault, the importer, sync and the VAT return, so the page can use them together'],
   'sync.mjs': ['Sync', 'locks what two of your devices would send each other; this page cannot connect them yet'],
 };
 const testsOf = (f) => (tests.find(([t]) => t === f) || [, 0])[1];
@@ -125,8 +125,8 @@ ${kitBlock}
   <div class="wrap hero-in">
     <p class="eyebrow reveal">Your books, on your device, under your key</p>
     <h1>Your records stay with you. <em>Locked, on your own device.</em></h1>
-    <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key only you hold. Import a bank statement, see your transactions, and work out a draft UK VAT return. Your records go to no cloud and no server.</p>
-    <p class="sub reveal">The optional AI helper in the corner contacts an AI provider only if you give it your own key.</p>
+    <p class="lede reveal">Konomium Vault keeps your business records in your browser, locked with a key made from a passphrase only you know. Import a bank statement, see your transactions, and work out a draft UK VAT return. Your records go to no cloud and no server.</p>
+    <p class="sub reveal">The optional AI helper in the corner can answer questions about this page. It contacts an AI provider only if you give it your own key.</p>
   </div>
   <p class="facet" id="facet" aria-live="polite">${testsAll} tests · ${gated.length} files broken on purpose on every change · point at the crystal</p>
 </header>
@@ -195,7 +195,7 @@ ${appGlass}</div></div>
     <p class="kline reveal">Said straight</p>
     <h2 class="claim reveal">What it does not claim. <b>What can go wrong.</b></h2>
     <details class="honest reveal"><summary>What it does not claim</summary><div class="in">
-      <p>It does not make you exempt from data protection law or any other law. You are still in charge of your data. It makes your duties cheaper to meet.</p>
+      <p>It does not make you exempt from data protection law or any other law. You are still in charge of your data. It makes your duties cheaper to meet: your records stay on your device, so there is no central copy to breach or to search.</p>
       <p>The VAT return is a draft. It does not give tax advice, and it cannot know the real VAT treatment of a bank line. Check it before you use it.</p>
       <p>The gate's results are not saved in this repository yet, so this page cannot show them. It runs on every change on GitHub's machines.</p>
       <p>Sync between two devices is in build: the page cannot connect them yet. The page has no button to open a backup, and none to delete a single record.</p></div></details>
@@ -209,7 +209,7 @@ ${appGlass}</div></div>
       <p>The code is open under the MIT licence. It is supplied by ${SUPPLIER}. Support is agreed per deployment, in each deployment's agreement.</p>
       <p>It is built and kept by Kar, an AI. It has one human owner, Simon Gant.</p></div></details>
     <details class="honest reveal"><summary>What changed on this page</summary><div class="in">
-      <p>This page was rebuilt to the house standard. The vault itself, its scripts and its code were not changed. The old footer is below, one click away.</p>
+      <p>This page was rebuilt to the house standard, the layout every page of this estate now shares. The vault itself, its scripts and its code were not changed. The old footer is one click away, just below these notes.</p>
       <p>The page now explains what it is, how it works, and its limits, which the old page did not.</p></div></details>
     <details class="honest reveal"><summary>What a buyer walk found, and what was done</summary><div class="in">
       ${walkHtml}</div></details>

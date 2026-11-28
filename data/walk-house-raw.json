@@ -1,0 +1,82 @@
+{
+ "file": "index.html (the page as a visitor sees it)",
+ "model": "qwen2.5:7b",
+ "parts": 2,
+ "chars": 6901,
+ "started": "2026-11-28T19:17:05.223Z",
+ "personas": [
+  {
+   "key": "CFO",
+   "who": "the CFO of a 400-person firm",
+   "cares": "what it costs, what it saves, what it replaces, and what could go wrong with the numbers"
+  },
+  {
+   "key": "CTO",
+   "who": "the CTO who also owns security",
+   "cares": "how it works, what runs where, what data leaves, what it depends on, and what is not proven"
+  },
+  {
+   "key": "COO",
+   "who": "the COO who runs the teams that would use it",
+   "cares": "how people would use it day to day, how to roll it out, and what happens when it fails"
+  },
+  {
+   "key": "OWNER",
+   "who": "the owner-manager of a 12-person business with no technical staff",
+   "cares": "whether you can understand it, try it in ten minutes, and whether it is for you"
+  }
+ ],
+ "readings": [
+  {
+   "who": "CFO",
+   "part": 1,
+   "seconds": 319,
+   "reply": "- \"Konomium Vault keeps your business records in your browser, locked with a key only you hold.\" This statement is unclear about the exact nature of the encryption and how it is implemented. \n\n- \"The optional AI helper in the corner contacts an AI provider only if you give it your own key.\" It is not clear what the AI helper does or how it interacts with the user's data.\n\n- \"0 gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.\" This is unconvincing because it suggests that the gate results are not being recorded, which could raise concerns about the reliability of the testing process.\n\n- \"Sync between two devices is in build: the page cannot connect them yet.\" This is unclear about the timeline for when this feature will be available and how it will work in practice."
+  },
+  {
+   "who": "CFO",
+   "part": 2,
+   "seconds": 117,
+   "reply": "- \"What a buyer walk found, and what was done\" is unclear. It suggests there was a buyer walk, but the outcome and actions taken are not detailed.\n- \"The old footer is below, one click away.\" is missing. The actual old footer content is not provided.\n- \"It makes your obligations cheaper to meet.\" is unconvincing without specific examples or details on how it achieves this.\n- \"T0 · off\" is unclear. It's not clear what T0 refers to or what \"off\" means in this context."
+  },
+  {
+   "who": "CTO",
+   "part": 1,
+   "seconds": 352,
+   "reply": "- \"Konomium Vault keeps your business records in your browser, locked with a key only you hold.\" This statement is unclear about how the key is generated and stored. How is the key derived from the passphrase, and where is it stored?\n\n- \"The optional AI helper in the corner contacts an AI provider only if you give it your own key.\" It's not clear what the AI helper does or how it interacts with the user's data. What kind of AI assistance is provided, and how is it relevant to the core functionality?\n\n- \"0 gate results saved in this repository. The gate runs on every change, but its counts are not kept here yet, so this page cannot show them.\" This is unconvincing because it implies that the gate results are not being recorded, which could raise concerns about the reliability and transparency of the testing process.\n\n- \"Sync between two devices is in build: the page cannot connect them yet. The page has no button to open a backup, and none to delete a single record.\" This is unclear and unconvincing because it suggests that the feature is not fully developed, which could be a red flag for potential users."
+  },
+  {
+   "who": "CTO",
+   "part": 2,
+   "seconds": 137,
+   "reply": "- \"What a buyer walk found, and what was done\" is unclear. What specific buyer walk is being referred to, and what changes were made based on it?\n\n- \"The page was rebuilt to the house standard on 28 November 2026.\" This date is specific but the \"house standard\" is not defined. What exactly does this standard entail?\n\n- \"It makes your obligations cheaper to meet.\" This statement is vague. How exactly does the tool reduce compliance costs with GDPR or other laws?\n\n- \"Powered by the Konomi architecture, created by Thomas Frumkin.\" The Konomi architecture is not explained or linked to any documentation or further details."
+  },
+  {
+   "who": "COO",
+   "part": 1,
+   "seconds": 288,
+   "reply": "- \"Sovereign Vault · offline-first · encrypted · yours\" is unclear. What exactly does \"Sovereign Vault\" mean in this context?\n\n- \"The whole joins the vault, the importer, sync and the VAT return into one\" is unclear. How are these components integrated, and how does that affect usability?\n\n- \"Sync between two devices is in build: the page cannot connect them yet.\" is unconvincing. When will this feature be available, and how will it work?\n\n- \"Your data, who owns it, and support\" is missing. What kind of support is available, and who owns the data if something goes wrong?"
+  },
+  {
+   "who": "COO",
+   "part": 2,
+   "seconds": 122,
+   "reply": "- \"The page was rebuilt to the house standard\" is unclear. What specific changes were made to the \"house standard\"?\n- \"The buyer walk is still owed\" implies there was a previous walk, but it's not clear what the walk entailed or what it found.\n- \"It makes your obligations cheaper to meet\" is vague. How exactly does it make obligations cheaper, and what obligations are being referred to?\n- \"Powered by the Konomi architecture, created by Thomas Frumkin\" is unconvincing. There's no explanation of what the Konomi architecture is or how it benefits the user."
+  },
+  {
+   "who": "OWNER",
+   "part": 1,
+   "seconds": 279,
+   "reply": "- \"Sovereign Vault · offline-first · encrypted · yours\" is unclear without context. What exactly does \"Sovereign Vault\" mean in this context?\n\n- \"The whole joins the vault, the importer, sync and the VAT return into one\" is not clear. How are these components integrated, and how does that affect usability?\n\n- \"Sync between two devices is in build: the page cannot connect them yet\" is unconvincing. How will this feature work when it is fully built?\n\n- \"Your data, who owns it, and support\" is missing. What kind of support is available, and how does data ownership work in practice?"
+  },
+  {
+   "who": "OWNER",
+   "part": 2,
+   "seconds": 110,
+   "reply": "- \"What a buyer walk found, and what was done\" seems incomplete and lacks details. More information on the findings and actions taken would be helpful.\n- \"The old footer is below, one click away.\" This is unclear without actually seeing the old footer content.\n- \"It makes your obligations cheaper to meet.\" This statement is vague and could be more specific about how it reduces costs.\n- \"T0 · off\" is unclear and appears to be a placeholder or code that doesn't provide useful information."
+  }
+ ],
+ "finished": "2026-11-28T19:45:50.407Z",
+ "snapshotSha256": "e92ddf16bcb8bfbcbc42528ec3cfe4adddb56f77fbf3d08f375c68bab2efdbb7",
+ "note": "The file field was a local path; it is replaced by the page name and the SHA-256 of the exact page the walk read. Every reading is as the tool wrote it."
+}

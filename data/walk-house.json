@@ -1,0 +1,61 @@
+{
+ "model": "qwen2.5:7b",
+ "at": "2026-11-28",
+ "page": "index.html",
+ "snapshotSha256": "e92ddf16bcb8bfbcbc42528ec3cfe4adddb56f77fbf3d08f375c68bab2efdbb7",
+ "buyers": [
+  "the CFO of a 400-person firm",
+  "the CTO who also owns security",
+  "the COO who runs the teams that would use it",
+  "the owner-manager of a 12-person business with no technical staff"
+ ],
+ "parts": 2,
+ "readings": 8,
+ "points": [
+  {
+   "outcome": "fixed",
+   "point": "\"A key only you hold\": what key? (all four buyers)",
+   "why": "The opening now says the key is made from a passphrase only you know."
+  },
+  {
+   "outcome": "fixed",
+   "point": "What the optional AI helper does was not said.",
+   "why": "It now says the helper can answer questions about this page, and contacts a provider only with your own key."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The whole\" in the parts list was unclear.",
+   "why": "It is now named the connector: it joins the vault, the importer, sync and the VAT return so the page can use them together."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"It makes your duties cheaper to meet\" did not say how.",
+   "why": "It now says how: your records stay on your device, so there is no central copy to breach or to search."
+  },
+  {
+   "outcome": "fixed",
+   "point": "\"The house standard\" was not explained, and \"the old footer is below\" did not say where.",
+   "why": "What changed now says the house standard is the layout every page of this estate shares, and that the old footer is one click away just below these notes."
+  },
+  {
+   "outcome": "not changed",
+   "point": "When sync between devices will be ready.",
+   "why": "No date is promised. The page says it is in build and cannot connect two devices yet, which is the whole truth today."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"Sovereign Vault · offline-first · encrypted · yours\" is unclear.",
+   "why": "It is the old page's own tagline, kept word for word; the opening above it says the same in plain words."
+  },
+  {
+   "outcome": "not changed",
+   "point": "\"T0 · off\" is unclear.",
+   "why": "It is the optional AI helper's own status button in the corner, which the walk read as page text."
+  },
+  {
+   "outcome": "not changed",
+   "point": "The Konomi credit line explains nothing.",
+   "why": "It is a fixed credit line, written as the estate's rules require."
+  }
+ ]
+}
